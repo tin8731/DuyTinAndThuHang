@@ -5,10 +5,12 @@
    ========================================================= */
 
 /* ===== Thông tin sự kiện theo từng nhà (sửa ở đây) ===== */
+// Lễ Thành Hôn: hiển thị giống nhau cho cả khách nhà trai và nhà gái
+const CEREMONY = { title: 'Lễ Thành Hôn', place: 'Tư gia nhà trai', time: '10:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ' };
 const SIDES = {
   trai: {
     parents: { label: 'Nhà Trai', names: ['Bà Công Thị Tuyết'], addr: 'Số 06 ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội' },
-    ceremony: { title: 'Lễ Thành Hôn', place: 'Tư gia nhà trai', time: '10:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ' },
+    ceremony: CEREMONY,
     party: {
       time: '17:00', welcome: '16:30', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
       place: 'Tư gia nhà trai', addr: 'Số 06, ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội',
@@ -17,7 +19,7 @@ const SIDES = {
   },
   gai: {
     parents: { label: 'Nhà Gái', names: ['Ông Trần Xuân Đại', 'Bà Ngô Thị Lan'], addr: 'Số 80, đường Phan Xích Tân Hội, Xã Ô Diên, TP. Hà Nội' },
-    ceremony: { title: 'Lễ Vu Quy', place: 'Tư gia nhà gái', time: '09:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ' },
+    ceremony: CEREMONY,
     party: {
       time: '17:00', welcome: '16:30', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
       place: 'Nhà Văn Hóa Cụm 4', note: '(Mặt sau trường mầm non Tân Hội A)',
@@ -110,7 +112,7 @@ function showSide(s) {
   const [n1, n2] = s === 'gai' ? [BRIDE, GROOM] : [GROOM, BRIDE];
   $('oiNames').innerHTML = `<span>${n1}</span><small>&amp;</small><span>${n2}</span>`;
 
-  // Lễ Thành Hôn / Lễ Vu Quy tại tư gia
+  // Lễ Thành Hôn tại tư gia nhà trai
   $('ceTitle').textContent = ce.title;
   $('cePlace').textContent = ce.place;
   fillDate('ce', ce);

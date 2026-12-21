@@ -145,6 +145,7 @@ img.fill { position: absolute; inset: 0; }
 .tl .txt.r { text-align: left; }
 .dress-note { font-size: 13px; line-height: 1.4; text-align: center; text-wrap: balance; }
 .dots { display: flex; justify-content: center; gap: 6px; }
+.duo { box-shadow: 0 6px 16px rgba(0, 0, 0, .14); }
 .dots i { width: 47px; height: 47px; border-radius: 50%; box-shadow: 0 3px 6px rgba(0, 0, 0, .15), inset 0 0 0 1.5px #ffffff66; }
 
 /* ---------- 7. Save the date + our story ---------- */
