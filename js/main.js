@@ -7,7 +7,7 @@
 /* ===== Thông tin sự kiện theo từng nhà (sửa ở đây) ===== */
 // Lễ Thành Hôn: hiển thị giống nhau cho cả khách nhà trai và nhà gái
 const CEREMONY = {
-  title: 'Lễ Thành Hôn', place: 'Tư gia nhà trai', time: '10:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ',
+  title: 'Hôn Lễ', place: 'Tư gia nhà trai', time: '10:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ',
   addr: 'Số 06, ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội',
   map: '21.095637,105.723772',
 };
