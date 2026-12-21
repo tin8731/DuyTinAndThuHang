@@ -34,7 +34,7 @@
     function fit() {
       var w = r.clientWidth, h = window.innerHeight;
       r.style.setProperty('--z', Math.min(w, 480) / 420);
-      r.style.setProperty('--zc', Math.min(w / 420, h / 640, 1.25));
+      r.style.setProperty('--zc', Math.min(w / 420, h / 765, 1.25));
       r.style.setProperty('--zd', Math.min(w * 0.94 / 420, h * 0.92 / 480, 1.1));
     }
     fit();
@@ -45,30 +45,20 @@
 <body class="locked">
 
 <!-- ============ MÀN HÌNH MỞ THIỆP ============ -->
-<div id="cover">
+<!-- Chạm vào bất kỳ đâu để mở: màn hình phủ trắng rồi hiện thiệp -->
+<div id="cover" role="button" tabindex="0" aria-label="Mở thiệp">
   <div class="cover-bg"></div>
   <div class="cover-stage">
-    <div class="a cv-bouquet"><img class="sway" src="imageLayout/group-4-copyd-20260824201522-rmr0p.png" alt=""></div>
-    <div class="a cv-oval">
-      <img class="fill" src="imageLayout/chatgpt-image-aug-23-2026-12_53_23-am-20260823155052-kgay1.png" alt="">
-      <div class="cv-in">
-        <p class="cv-eyebrow">The wedding of</p>
-        <p class="cv-name">Duy Tín</p>
-        <p class="cv-amp">&amp;</p>
-        <p class="cv-name">Thu Hằng</p>
-        <p class="cv-date" id="cvDate">27 · 12 · 2026</p>
-        <p class="cv-label">Thân mời</p>
-        <p class="cv-guest" id="coverGuest">Quý khách</p>
-      </div>
-    </div>
-    <img class="a cv-calla" src="imageLayout/elm_0005_chatgpt-image-aug-23-2026-02_34_24-pm-20260823160303-g7qo5.png" alt="">
-    <button class="a cv-seal" id="openBtn" type="button" aria-label="Mở thiệp">
-      <span class="ring"></span><span class="ring r2"></span>
-      <img src="imageLayout/thiep-thanh-dat-element_0030_4-20251010171938-qfleq.png" alt="">
-    </button>
-    <img class="a cv-hand" src="imageLayout/fff-20250420034256-byv87.png" alt="">
-    <p class="a cv-hint">Chạm vào con dấu để mở thiệp</p>
+    <p class="a cv-invite" style="left:20px;top:91px;width:380px">Trân trọng kính mời</p>
+    <p class="a cv-guest" id="coverGuest" style="left:10px;top:130px;width:400px">Quý khách</p>
+    <img class="a cv-env" src="imageLayout/fwf-20260824203514-hvfda.png" alt="" style="left:42.3px;top:237.2px;width:347px;height:226.1px">
+    <img class="a cv-bq-l" src="imageLayout/group-4-copyd-20260824201522-rmr0p.png" alt="" style="left:-5px;top:173.9px;width:133.1px;height:255.4px">
+    <img class="a cv-bq-r" src="imageLayout/group-5-copy-20260824202453-jngkz.png" alt="" style="left:275.4px;top:327.7px;width:144.6px;height:310.6px">
+    <img class="a cv-seal" src="imageLayout/thiep-thanh-dat-element_0030_4-20251010171938-qfleq.png" alt="" style="left:184.1px;top:358px;width:53.9px;height:63.9px">
+    <img class="a cv-hand" src="imageLayout/fff-20250420034256-byv87.png" alt="" style="left:204.9px;top:382.4px;width:60px;height:60.7px">
+    <p class="a cv-date" id="cvDate" style="left:60px;top:517.7px;width:300px">27.12.2026</p>
   </div>
+  <div class="cover-white"></div>
 </div>
 
 <button id="music" type="button" aria-label="Bật/tắt nhạc" hidden><span class="disc"></span></button>

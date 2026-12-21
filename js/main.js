@@ -66,6 +66,9 @@ if (gm && +gm[1] <= 23 && +(gm[2] || 0) <= 59) {
 if (guest) {
   $('guestName').textContent = guest;
   $('coverGuest').textContent = guest;
+  // Tên dài thì thu nhỏ chữ để không đè lên phong bì
+  if (guest.length > 30) $('coverGuest').classList.add('xlong');
+  else if (guest.length > 18) $('coverGuest').classList.add('long');
   $('f-name').value = guest;
   document.title = `Kính mời ${guest} · Thiệp cưới ${COUPLE}`;
 }
@@ -111,7 +114,7 @@ function showSide(s) {
   $('hcDay').textContent = pad(d.getDate());
   $('hcMon').textContent = pad(d.getMonth() + 1);
   $('hcYear').textContent = d.getFullYear();
-  $('cvDate').textContent = `${pad(d.getDate())} · ${pad(d.getMonth() + 1)} · ${d.getFullYear()}`;
+  $('cvDate').textContent = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
 
   // Lễ cưới tại tư gia
   const cd = dateOf(ce.date);
@@ -180,7 +183,8 @@ musicBtn.addEventListener('click', () => {
 });
 
 /* ---------- Mở thiệp ---------- */
-$('openBtn').addEventListener('click', () => {
+// Chạm vào bất kỳ đâu: phủ trắng 0.7s rồi mờ dần để lộ thiệp (giống mẫu)
+function openCard() {
   if (cover.classList.contains('opening')) return;
   playMusic();
   cover.classList.add('opening');
@@ -191,7 +195,9 @@ $('openBtn').addEventListener('click', () => {
     cover.classList.add('hide');
   }, 750);
   setTimeout(() => cover.remove(), 1800);
-});
+}
+cover.addEventListener('click', openCard);
+cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); } });
 
 /* ---------- Album ---------- */
 const n = PHOTOS.length;
