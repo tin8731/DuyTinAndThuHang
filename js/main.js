@@ -12,7 +12,7 @@ const SIDES = {
     parents: { label: 'Nhà Trai', names: ['Bà Công Thị Tuyết'], addr: 'Số 06 ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội' },
     ceremony: CEREMONY,
     party: {
-      time: '17:00', welcome: '16:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
+      time: '17:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
       place: 'Tư gia nhà trai', addr: 'Số 06, ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội',
       map: '21.095637,105.723772',
     },
@@ -21,7 +21,7 @@ const SIDES = {
     parents: { label: 'Nhà Gái', names: ['Ông Trần Xuân Đại', 'Bà Ngô Thị Lan'], addr: 'Số 80, đường Phan Xích Tân Hội, Xã Ô Diên, TP. Hà Nội' },
     ceremony: CEREMONY,
     party: {
-      time: '17:00', welcome: '16:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
+      time: '17:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
       place: 'Nhà Văn Hóa Cụm 4', note: '(Mặt sau trường mầm non Tân Hội A)',
       addr: 'Đường Đỗ Bá Lược, thôn Vĩnh Kỳ, Xã Ô Diên, TP. Hà Nội',
       map: '21.094176,105.698964', // toạ độ 'vĩ độ,kinh độ'; để trống thì bản đồ tìm theo địa chỉ
@@ -54,18 +54,21 @@ const params = new URLSearchParams(location.search);
 const guest = (params.get('name') || '').trim().slice(0, 80);
 const ben = params.get('ben') === 'gai' ? 'gai' : 'trai';
 
-/* Giờ tiệc riêng: ?gio=16:00 — giờ đón khách và lịch trình dời theo cùng khoảng chênh lệch */
+/* Giờ tiệc riêng: ?gio=16:00 — giờ đón khách và lịch trình tính lại theo giờ khai tiệc */
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const fromMin = n => { n = ((n % 1440) + 1440) % 1440; return `${pad(Math.floor(n / 60))}:${pad(n % 60)}`; };
 const gm = (params.get('gio') || '').trim().match(/^(\d{1,2})\s*(?:[:hH.]\s*(\d{2})?)?$/);
 if (gm && +gm[1] <= 23 && +(gm[2] || 0) <= 59) {
   const pa = SIDES[ben].party;
   const gio = `${pad(+gm[1])}:${gm[2] || '00'}`;
-  const off = toMin(gio) - toMin(pa.time);
   pa.time = gio;
-  if (pa.welcome) pa.welcome = fromMin(toMin(pa.welcome) + off);
-  document.querySelectorAll('.tl .tm').forEach(el => { el.textContent = fromMin(toMin(el.textContent) + off); });
 }
+// Đón khách luôn trước khai tiệc 1 tiếng; mốc lịch trình tính theo data-off (phút so với giờ khai tiệc)
+const WELCOME_BEFORE = 60;
+Object.values(SIDES).forEach(({ party }) => { party.welcome = fromMin(toMin(party.time) - WELCOME_BEFORE); });
+document.querySelectorAll('.tl .tm[data-off]').forEach(el => {
+  el.textContent = fromMin(toMin(SIDES[ben].party.time) + Number(el.dataset.off));
+});
 if (guest) {
   $('guestName').textContent = guest;
   $('coverGuest').textContent = guest;
