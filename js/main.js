@@ -22,7 +22,7 @@ const SIDES = {
     },
   },
   gai: {
-    parents: { label: 'Nhà Gái', names: ['Ông Trần Xuân Đại', 'Bà Ngô Thị Lan'], addr: 'Số 80, đường Phan Xích Tân Hội, Xã Ô Diên, TP. Hà Nội' },
+    parents: { label: 'Nhà Gái', names: ['Ông Trần Xuân Đại', 'Bà Ngô Thị Phượng'], addr: 'Số 80, đường Phan Xích Tân Hội, Xã Ô Diên, TP. Hà Nội' },
     ceremony: CEREMONY,
     party: {
       time: '17:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
