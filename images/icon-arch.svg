@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 104" fill="none" stroke="#4f6a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- khung cổng -->
+  <path d="M22 100V46a28 28 0 0 1 56 0v54"/>
+  <path d="M28 100V47a22 22 0 0 1 44 0v53"/>
+  <!-- rèm voan -->
+  <path d="M30 40c6 10 14 14 20 14s14-4 20-14"/>
+  <path d="M30 42c5 18 4 38-2 58"/>
+  <path d="M70 42c-5 18-4 38 2 58"/>
+  <path d="M34 60c3 12 3 26 0 40M66 60c-3 12-3 26 0 40"/>
+  <!-- chân đế -->
+  <path d="M16 100h68"/>
+  <!-- hoa trên vòm và cột trái -->
+  <g>
+    <circle cx="38" cy="22" r="5"/><circle cx="38" cy="22" r="2"/>
+    <circle cx="50" cy="18" r="4.2"/><circle cx="50" cy="18" r="1.6"/>
+    <circle cx="61" cy="21" r="5.5"/><circle cx="61" cy="21" r="2.2"/>
+    <circle cx="71" cy="30" r="4"/><circle cx="71" cy="30" r="1.5"/>
+    <circle cx="27" cy="33" r="4.5"/><circle cx="27" cy="33" r="1.8"/>
+    <circle cx="24" cy="62" r="4"/><circle cx="24" cy="62" r="1.5"/>
+    <circle cx="26" cy="74" r="5"/><circle cx="26" cy="74" r="2"/>
+    <circle cx="76" cy="66" r="4.2"/><circle cx="76" cy="66" r="1.6"/>
+  </g>
+  <!-- lá -->
+  <path d="M44 15c2-5 6-6 9-5-2 4-5 6-9 5z"/>
+  <path d="M66 15c4-2 8 0 9 3-4 1-7 0-9-3z"/>
+  <path d="M77 36c4 1 6 5 5 8-4-1-6-4-5-8z"/>
+  <path d="M21 42c-3 3-3 7-1 9 2-3 3-6 1-9z"/>
+  <path d="M19 26c1-4 5-6 8-5-1 4-4 6-8 5z"/>
+  <path d="M20 68c-4-1-6 2-6 5 4 0 6-2 6-5z"/>
+  <path d="M30 82c4 0 6 3 6 6-4 0-6-3-6-6z"/>
+  <path d="M80 72c4 1 5 5 4 8-3-2-5-5-4-8z"/>
+  <path d="M73 58c-1-4 1-7 4-8 1 4-1 7-4 8z"/>
+</svg>

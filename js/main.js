@@ -12,7 +12,7 @@ const SIDES = {
     parents: { label: 'Nhà Trai', names: ['Bà Công Thị Tuyết'], addr: 'Số 06 ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội' },
     ceremony: CEREMONY,
     party: {
-      time: '17:00', welcome: '16:30', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
+      time: '17:00', welcome: '16:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
       place: 'Tư gia nhà trai', addr: 'Số 06, ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội',
       map: '21.095637,105.723772',
     },
@@ -21,7 +21,7 @@ const SIDES = {
     parents: { label: 'Nhà Gái', names: ['Ông Trần Xuân Đại', 'Bà Ngô Thị Lan'], addr: 'Số 80, đường Phan Xích Tân Hội, Xã Ô Diên, TP. Hà Nội' },
     ceremony: CEREMONY,
     party: {
-      time: '17:00', welcome: '16:30', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
+      time: '17:00', welcome: '16:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
       place: 'Nhà Văn Hóa Cụm 4', note: '(Mặt sau trường mầm non Tân Hội A)',
       addr: 'Đường Đỗ Bá Lược, thôn Vĩnh Kỳ, Xã Ô Diên, TP. Hà Nội',
       map: '21.094176,105.698964', // toạ độ 'vĩ độ,kinh độ'; để trống thì bản đồ tìm theo địa chỉ
