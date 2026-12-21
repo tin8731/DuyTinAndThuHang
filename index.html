@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiệp Cưới Duy Tín &amp; Thu Hằng</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<meta name="description" content="Trân trọng kính mời bạn đến chung vui trong ngày trọng đại của chúng mình.">
+<meta name="theme-color" content="#44621c">
+<!-- Ảnh + tiêu đề khi gửi link qua Zalo/Messenger/Facebook (cần link tuyệt đối) -->
+<meta property="fb:app_id" content="1150866577934167">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thiệp Cưới Duy Tín &amp; Thu Hằng">
+<meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui và chúc phúc cho gia đình chúng tôi trong ngày trọng đại.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://duytin-thuhang.onrender.com/images/og.jpg?v=20261221">
+<meta property="og:image:secure_url" content="https://duytin-thuhang.onrender.com/images/og.jpg?v=20261221">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thiệp cưới Duy Tín &amp; Thu Hằng">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:wght@500;600;700&family=Oranienbaum&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Allura&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Thiệp thiết kế trên khung 420px, phóng to/thu nhỏ vừa màn hình (giống LadiPage)
+  (function () {
+    var r = document.documentElement;
+    r.className = r.className.replace('no-js', 'js');
+    function fit() {
+      var w = r.clientWidth, h = window.innerHeight;
+      r.style.setProperty('--z', Math.min(w, 480) / 420);
+      r.style.setProperty('--zc', Math.min(w / 420, h / 640, 1.25));
+      r.style.setProperty('--zd', Math.min(w * 0.94 / 420, h * 0.92 / 480, 1.1));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+</head>
+<body class="locked">
+
+<!-- ============ MÀN HÌNH MỞ THIỆP ============ -->
+<div id="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-stage">
+    <div class="a cv-bouquet"><img class="sway" src="imageLayout/group-4-copyd-20260824201522-rmr0p.png" alt=""></div>
+    <div class="a cv-oval">
+      <img class="fill" src="imageLayout/chatgpt-image-aug-23-2026-12_53_23-am-20260823155052-kgay1.png" alt="">
+      <div class="cv-in">
+        <p class="cv-eyebrow">The wedding of</p>
+        <p class="cv-name">Duy Tín</p>
+        <p class="cv-amp">&amp;</p>
+        <p class="cv-name">Thu Hằng</p>
+        <p class="cv-date" id="cvDate">27 · 12 · 2026</p>
+        <p class="cv-label">Thân mời</p>
+        <p class="cv-guest" id="coverGuest">Quý khách</p>
+      </div>
+    </div>
+    <img class="a cv-calla" src="imageLayout/elm_0005_chatgpt-image-aug-23-2026-02_34_24-pm-20260823160303-g7qo5.png" alt="">
+    <button class="a cv-seal" id="openBtn" type="button" aria-label="Mở thiệp">
+      <span class="ring"></span><span class="ring r2"></span>
+      <img src="imageLayout/thiep-thanh-dat-element_0030_4-20251010171938-qfleq.png" alt="">
+    </button>
+    <img class="a cv-hand" src="imageLayout/fff-20250420034256-byv87.png" alt="">
+    <p class="a cv-hint">Chạm vào con dấu để mở thiệp</p>
+  </div>
+</div>
+
+<button id="music" type="button" aria-label="Bật/tắt nhạc" hidden><span class="disc"></span></button>
+<!-- Nhạc nền: đổi file trong thư mục music/ thì sửa src ở đây; không tải được file thì nút nhạc tự ẩn -->
+<audio id="audio" src="music/I%20Do%20-%20911.mp3" loop preload="auto"></audio>
+
+<main class="page" id="page">
+
+  <!-- ============ 1. HERO: phong bì + thiệp ============ -->
+  <section class="sec hero" style="height:757px">
+    <img class="a" src="imageLayout/vector-smart-object-20260823154006-exf34.png" alt="" style="left:0;top:0;width:420px;height:215px">
+    <div class="a" style="left:-220px;top:466px;width:350px;height:148px"><img src="imageLayout/layer-0-20260824205834-vvvjj.png" alt="" style="transform:rotate(-42deg)"></div>
+    <div class="a" style="left:273px;top:142px;width:386px;height:164px"><img src="imageLayout/layer-0-20260824205834-vvvjj.png" alt="" style="transform:rotate(-39deg)"></div>
+
+    <!-- Phong bì (mặt sau) -->
+    <img class="a shadow" src="imageLayout/chatgpt-image-aug-25-2026-03_34_25-am-20260824203725-tcwup.png" alt="" style="left:41px;top:158px;width:344px;height:392px">
+
+    <!-- Thiệp trượt lên khỏi phong bì -->
+    <div class="a" style="left:60px;top:0;width:330px;height:520px;overflow:hidden">
+      <div class="a hx rise hero-card" style="left:54.6px;top:127px;width:241px;height:353px">
+        <img class="fill" src="imageLayout/chatgpt-image-aug-23-2026-12_53_23-am-20260823155052-kgay1.png" alt="">
+        <p class="a hc-std" style="left:54px;top:57px;width:133px">save the date</p>
+        <div class="a hc-date" style="left:0;top:73px;width:241px"><span id="hcDay">27</span><i></i><span id="hcMon">12</span><i></i><span id="hcYear">2026</span></div>
+        <div class="a hc-names" style="left:10.7px;top:108px;width:220px">
+          <span>Duy Tín</span><small>&amp;</small><span>Thu Hằng</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="a hx fade" style="left:58.6px;top:148px;width:111px;height:213px;--d:1s"><img class="sway" src="imageLayout/group-4-copyd-20260824201522-rmr0p.png" alt=""></div>
+    <img class="a hx fade" src="imageLayout/elm_0001s_0004_chatgpt-image-aug-23-2026-12_14_54-am-20260823154102-e9stc.png" alt="" style="left:164px;top:337px;width:162px;height:107px;--d:1.2s">
+
+    <!-- Dải ảnh photobooth -->
+    <div class="a hx left" style="left:53px;top:206.5px;width:99px;height:248px;--d:1.3s">
+      <div class="strip">
+        <img src="images/prewedding/thumb/DSC_9500.jpg" alt="">
+        <img src="images/prewedding/thumb/DSC_5382.jpg" alt="">
+        <span>T &amp; H</span>
+      </div>
+    </div>
+
+    <!-- Phong bì (túi trước) + dấu sáp -->
+    <img class="a shadow" src="imageLayout/layer-2-20260824203725-c_gxn.png" alt="" style="left:42px;top:340px;width:342px;height:212px">
+    <img class="a hx zoom" src="imageLayout/thiep-thanh-dat-element_0030_4-20251010171938-qfleq.png" alt="" style="left:188.4px;top:411.7px;width:57.4px;height:68.2px;--d:.6s">
+
+    <p class="a fx up cd-title" style="left:40px;top:600px;width:340px">begins in...</p>
+    <div class="a fx up countdown" id="countdown" style="left:62px;top:632px;width:296px;--d:.2s">
+      <div><b>00</b><span>Ngày</span></div><i>:</i>
+      <div><b>00</b><span>Giờ</span></div><i>:</i>
+      <div><b>00</b><span>Phút</span></div><i>:</i>
+      <div><b>00</b><span>Giây</span></div>
+    </div>
+
+    <div class="a hx fade" style="left:279.7px;top:417px;width:144.6px;height:310.6px;--d:1.1s"><img class="sway r" src="imageLayout/group-5-copy-20260824202453-jngkz.png" alt=""></div>
+  </section>
+
+  <!-- ============ 2. WE ARE GETTING MARRIED ============ -->
+  <section class="sec photo" style="height:591px;background-image:url('images/prewedding/DSC_9173.jpg');background-position:center 30%">
+    <div class="a grad" style="left:0;top:333px;width:420px;height:258px"></div>
+    <p class="a fx up we-are" style="left:56px;top:430px;width:308px">We are</p>
+    <p class="a fx up getting" style="left:5px;top:452px;width:410px;--d:.25s">Getting Married</p>
+  </section>
+
+  <!-- ============ 3. THÔNG TIN LỄ CƯỚI ============ -->
+  <section class="sec paper" style="height:1215px">
+    <img class="a" src="imageLayout/vector-smart-object-20260823154006-exf34.png" alt="" style="left:0;top:0;width:420px;height:215px">
+    <div class="a" style="left:266px;top:152px;width:386px;height:164px"><img src="imageLayout/layer-0-20260824205834-vvvjj.png" alt="" style="transform:rotate(-60deg)"></div>
+    <div class="a" style="left:-195px;top:726px;width:386px;height:164px"><img src="imageLayout/layer-0-20260824205834-vvvjj.png" alt="" style="transform:rotate(-48deg)"></div>
+
+    <div class="a fx up parents" style="left:0;top:58px;width:420px">
+      <div class="par l" id="parL"></div>
+      <i class="par-line"></i>
+      <div class="par r" id="parR"></div>
+    </div>
+
+    <div class="a fx up invite" style="left:20px;top:160px;width:380px;--d:.15s">
+      Trân trọng kính mời
+      <b id="guestName">Quý khách</b>
+      tới dự bữa tiệc chung vui cùng gia đình chúng tôi
+    </div>
+
+    <img class="a shadow-soft" src="imageLayout/chatgpt-image-aug-23-2026-12_53_23-am-20260823155052-kgay1.png" alt="" style="left:12px;top:250px;width:396px;height:580px">
+    <img class="a fx right" src="imageLayout/elm_0005_chatgpt-image-aug-23-2026-02_34_24-pm-20260823160303-g7qo5.png" alt="" style="left:205px;top:640px;width:215px;height:183px;--d:.4s">
+
+    <div class="a oval-in" style="left:62px;top:322px;width:296px">
+      <div class="fx zoom oi-names" id="oiNames"><span>Duy Tín</span><small>&amp;</small><span>Thu Hằng</span></div>
+      <p class="fx up oi-when">Tiệc cưới được tổ chức vào lúc<br><b id="paWhen">17:00, Chủ Nhật</b></p>
+      <div class="fx up oi-date">
+        <div class="side"><span id="paMon">Tháng 12</span></div>
+        <b id="paDay">27</b>
+        <div class="side"><span id="paYear">Năm 2026</span></div>
+      </div>
+      <p class="fx up oi-lunar" id="paLunar"></p>
+      <p class="fx up oi-place" id="paPlace"></p>
+      <p class="fx up oi-note" id="paNote" hidden></p>
+      <p class="fx up oi-addr" id="paAddr"></p>
+      <a class="fx up oi-dir" id="dirLink" target="_blank" rel="noopener">
+        <img src="imageLayout/untitled-dfww-20250420125807-7viyy.png" alt="">
+        <span>Chỉ đường</span>
+      </a>
+    </div>
+
+    <div class="a fx up ceremony" id="ceremony" style="left:30px;top:842px;width:360px"></div>
+    <div class="a fx up map-wrap" style="left:40px;top:922px;width:340px;height:210px">
+      <iframe id="map" title="Bản đồ địa điểm tiệc cưới" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <p class="a fx up welcome" style="left:20px;top:1145px;width:380px">Hân hạnh được đón tiếp!</p>
+  </section>
+
+  <!-- ============ 4. WHERE LOVE BEGINS ============ -->
+  <section class="sec photo" style="height:346px;background-image:url('images/prewedding/DSC_9574.jpg');background-position:center 18%">
+    <div class="a grad" style="left:0;top:63px;width:420px;height:283px"></div>
+    <p class="a fx left where" style="left:-10px;top:200px;width:366px">Where</p>
+    <p class="a fx right love-begins" style="left:83.5px;top:272px;width:297px;--d:.2s">Love Begins</p>
+  </section>
+
+  <!-- ============ 5. LỊCH TRÌNH + DRESS CODE ============ -->
+  <section class="sec paper" style="height:773px">
+    <div class="a" style="left:-195px;top:29px;width:348px;height:148px"><img src="imageLayout/layer-0-20260824205834-vvvjj.png" alt="" style="transform:rotate(125deg)"></div>
+    <div class="a" style="left:248px;top:658px;width:332px;height:141px"><img src="imageLayout/layer-0-20260824205834-vvvjj.png" alt="" style="transform:perspective(1000px) rotate(176deg) rotateX(180deg)"></div>
+
+    <h2 class="a fx up script-title" style="left:20px;top:35px;width:380px">Timeline</h2>
+    <i class="a tl-line" style="left:209.5px;top:139px;height:404px"></i>
+
+    <div class="a fx right tl" style="left:0;top:163px;width:420px">
+      <img class="ico" src="imageLayout/element_0011_17-20251128150902-k7sz7.png" alt="" style="left:121px;top:0;width:71px;height:47px">
+      <i class="dot" style="top:18px"></i>
+      <p class="txt r" style="left:232px;top:3px"><b class="tm">16:30</b>Đón khách</p>
+    </div>
+    <div class="a fx left tl" style="left:0;top:255px;width:420px">
+      <p class="txt l" style="left:0;top:7px"><b class="tm">17:00</b>Làm lễ &amp; khai tiệc</p>
+      <i class="dot" style="top:20px"></i>
+      <img class="ico" src="imageLayout/element_0012_16-20251128150902-x0agu.png" alt="" style="left:234px;top:0;width:66px;height:52px">
+    </div>
+    <div class="a fx right tl" style="left:0;top:352px;width:420px">
+      <img class="ico" src="imageLayout/element_0013_15-20251128150902-8jlgc.png" alt="" style="left:121px;top:-6px;width:71px;height:47px">
+      <i class="dot" style="top:14px"></i>
+      <p class="txt r" style="left:232px;top:0"><b class="tm">18:00</b>Chụp ảnh cùng cô dâu chú rể</p>
+    </div>
+    <div class="a fx left tl" style="left:0;top:437px;width:420px">
+      <p class="txt l" style="left:0;top:6px"><b class="tm">19:30</b>Giao lưu văn nghệ</p>
+      <i class="dot" style="top:20px"></i>
+      <img class="ico" src="imageLayout/element_0010_18-20251128150902-ioger.png" alt="" style="left:234px;top:0;width:59px;height:52px">
+    </div>
+
+    <h2 class="a fx up script-title" style="left:20px;top:540px;width:380px">Dress code</h2>
+    <p class="a fx up dress-note" style="left:30px;top:615px;width:360px">Hãy diện đồ thật xinh và đến chung vui cùng chúng mình nhé!</p>
+    <div class="a dots" style="left:0;top:658px;width:420px">
+      <i class="fx zoom" style="background:#8BB8E8"></i>
+      <i class="fx zoom" style="background:#9BCB9B;--d:.15s"></i>
+      <i class="fx zoom" style="background:#F2A7C3;--d:.3s"></i>
+      <i class="fx zoom" style="background:#B9A1D9;--d:.45s"></i>
+    </div>
+  </section>
+
+  <!-- ============ 6. ẢNH TOÀN KHUNG ============ -->
+  <section class="sec photo" style="height:591px;background-image:url('images/prewedding/DSC_9417.jpg');background-position:center 40%"></section>
+
+  <!-- ============ 7. SAVE THE DATE + OUR STORY ============ -->
+  <section class="sec paper" style="height:1477px">
+    <img class="a" src="imageLayout/vector-smart-object-20260823154006-exf34.png" alt="" style="left:0;top:0;width:420px;height:215px">
+    <div class="a" style="left:-202px;top:558px;width:332px;height:141px"><img src="imageLayout/layer-0-20260824205834-vvvjj.png" alt="" style="transform:perspective(1000px) rotate(11deg) rotateX(180deg)"></div>
+    <div class="a" style="left:211px;top:228px;width:332px;height:141px"><img src="imageLayout/layer-0-20260824205834-vvvjj.png" alt="" style="transform:perspective(1000px) rotate(-27deg) rotateX(180deg)"></div>
+
+    <h2 class="a fx up month-title" id="calTitle" style="left:100px;top:84px;width:220px">Tháng 12</h2>
+    <div class="a week" id="week" style="left:25.5px;top:136px;width:368px"></div>
+    <div class="a fx down heart-pin" style="left:192.4px;top:162px;width:33.4px;height:66px;--d:.5s"><img src="imageLayout/elm_0014_vector-smart-object-20260530061425-ztg3x.png" alt=""></div>
+
+    <h2 class="a fx up std-title" style="left:60px;top:208px;width:300px">Save the date</h2>
+    <a class="a fx up add-cal" id="addCal" target="_blank" rel="noopener" style="left:110px;top:256px;width:200px">+ Thêm vào lịch Google</a>
+
+    <img class="a fx up" src="imageLayout/fwf-20260824203514-hvfda.png" alt="" style="left:41px;top:407.5px;width:318px;height:207px">
+
+    <div class="a fx zoom" style="left:68.8px;top:302px;width:329.7px;height:249px;--d:.2s">
+      <img class="a shadow-soft" src="imageLayout/elm_0000s_0002_1785579634202_1005136413222070383_g5656411048527800034_e187c354984d4457f0b040903c177648-20260823161520-ckkhc.png" alt="" style="left:0;top:0;width:329.7px;height:249px">
+      <div class="a ph" style="left:25px;top:32.6px;width:276.6px;height:183px;transform:rotate(-9deg);background-image:url('images/prewedding/DSC_6367.jpg');background-position:center 35%"></div>
+      <img class="a" src="imageLayout/thiep-thanh-dat-element_0030_4-20251010171938-qfleq.png" alt="" style="left:126.5px;top:3.6px;width:47.3px;height:55px;transform:rotate(-11deg)">
+    </div>
+
+    <img class="a fx up" src="imageLayout/thiep-thanh-dat-element_0010_24-20251010163910-ff7iz.png" alt="Our story" style="left:80.5px;top:676px;width:244.4px;height:85.2px">
+    <div class="a fx up story" style="left:21.5px;top:778px;width:377px">
+      <p>Từ những ngày đầu bỡ ngỡ đến hôm nay, chúng mình đã cùng nhau đi qua thật nhiều kỷ niệm, để rồi quyết định nắm tay nhau bước vào một hành trình mới.</p>
+      <p>Đám cưới là lời hẹn ước chân thành – cùng vun đắp tổ ấm, cùng sẻ chia mọi buồn vui và cùng đi đến cuối con đường mang tên hạnh phúc.</p>
+    </div>
+
+    <img class="a fx right" src="imageLayout/elm_0004_chatgpt-image-aug-23-2026-02_34_24-pm-20260823162037-lbpx_.png" alt="" style="left:262.8px;top:949px;width:157.4px;height:99.8px">
+
+    <!-- Chú rể -->
+    <div class="a fx left" style="left:10.9px;top:970.5px;width:235.4px;height:259px">
+      <img class="a" src="imageLayout/thiep-phuong-anh-element_0014_rectangle-5-20250930175230-j01-r.png" alt="" style="left:0;top:0;width:235.4px;height:259px">
+      <div class="a ph" style="left:30.5px;top:26.2px;width:174.6px;height:201.8px;transform:rotate(-10deg);background-image:url('images/prewedding/DSC_6323.jpg');background-position:40% 30%"></div>
+    </div>
+    <div class="a fx right role" style="left:231px;top:1057px;width:166px;--d:.2s">
+      <p class="role-t">Chú rể</p><p class="role-n">Duy Tín</p>
+    </div>
+
+    <!-- Cô dâu -->
+    <div class="a fx right" style="left:161.7px;top:1165px;width:235.4px;height:260px">
+      <img class="a" src="imageLayout/thiep-phuong-anh-element_0015_rectangle-5-20250930175230-zqngc.png" alt="" style="left:0;top:0;width:235.4px;height:260px">
+      <div class="a ph" style="left:28.5px;top:25px;width:178.7px;height:205.9px;transform:rotate(9deg);background-image:url('images/prewedding/DSC_5084.jpg');background-position:60% 30%"></div>
+    </div>
+    <div class="a fx left role" style="left:6.9px;top:1265px;width:166px;--d:.2s">
+      <p class="role-t">Cô dâu</p><p class="role-n">Thu Hằng</p>
+    </div>
+
+    <img class="a fx zoom" src="imageLayout/thiep-thanh-dat-element_0030_4-20251010171938-qfleq.png" alt="" style="left:194.4px;top:1151.5px;width:57.4px;height:68.2px;--d:.4s">
+    <div class="a fx left" style="left:0;top:360px;width:118.3px;height:227px;--d:.3s"><img class="sway" src="imageLayout/group-4-copyd-20260824201522-rmr0p.png" alt=""></div>
+  </section>
+
+  <!-- ============ 8. ALBUM ============ -->
+  <section class="sec gallery" style="height:715px">
+    <div class="a g-main" id="gMain" style="left:0;top:0;width:420px;height:625px">
+      <img id="gImg" alt="Ảnh cưới Duy Tín và Thu Hằng">
+      <button class="g-nav prev" id="gPrev" type="button" aria-label="Ảnh trước"><img src="imageLayout/rightbutton.svg" alt=""></button>
+      <button class="g-nav next" id="gNext" type="button" aria-label="Ảnh sau"><img src="imageLayout/rightbutton.svg" alt=""></button>
+      <span class="g-count" id="gCount"></span>
+    </div>
+    <div class="a g-thumbs" id="gThumbs" style="left:0;top:631px;width:420px;height:80px"></div>
+  </section>
+
+  <!-- ============ 9. XÁC NHẬN THAM DỰ ============ -->
+  <section class="sec paper" style="height:545px">
+    <h2 class="a fx up script-title sm" style="left:20px;top:22px;width:380px">Xác nhận tham dự</h2>
+    <p class="a fx up rsvp-note" style="left:29px;top:86px;width:362px">Hãy xác nhận sự có mặt của bạn để chúng mình<br>chuẩn bị đón tiếp một cách chu đáo nhất.<br>Trân trọng!</p>
+    <form class="a fx up rsvp" id="rsvpForm" style="left:29px;top:170px;width:362px">
+      <input class="field" id="f-name" name="name" required maxlength="100" placeholder="Tên của bạn*" autocomplete="name">
+      <textarea class="field" id="f-msg" name="message" maxlength="1000" placeholder="Gửi lời nhắn đến cô dâu chú rể"></textarea>
+      <select class="field" id="f-attend" name="attend" required>
+        <option value="" disabled selected>Bạn sẽ đến chứ?*</option>
+        <option>Chắc chắn rồi, mình sẽ đến</option>
+        <option>Rất tiếc, mình không thể đến</option>
+      </select>
+      <select class="field" id="f-guests" name="guests">
+        <option value="1">Số người tham dự: 1</option>
+        <option value="2">Số người tham dự: 2</option>
+        <option value="3">Số người tham dự: 3</option>
+        <option value="4+">Số người tham dự: 4+</option>
+      </select>
+      <select class="field" id="f-side" name="side">
+        <option value="trai">Khách mời của Chú rể</option>
+        <option value="gai">Khách mời của Cô dâu</option>
+      </select>
+      <button class="btn" type="submit">Gửi lời nhắn &amp; xác nhận</button>
+    </form>
+  </section>
+
+  <!-- ============ 10. LỜI CHÚC ============ -->
+  <section class="sec plaster" style="height:585px">
+    <h2 class="a fx up wish-title" style="left:20px;top:34px;width:380px">Your Wishes</h2>
+    <p class="a fx up wish-sub" style="left:20px;top:72px;width:380px">Những lời chúc yêu thương gửi đến chúng mình</p>
+    <div class="a wish-list" id="wishList" style="left:22px;top:128px;width:376px;height:425px">
+      <p class="wish-empty">Đang tải lời chúc...</p>
+    </div>
+  </section>
+
+  <!-- ============ 11. HỘP MỪNG CƯỚI ============ -->
+  <section class="sec paper" style="height:440px">
+    <h2 class="a fx up script-title sm" style="left:20px;top:22px;width:380px">Hộp mừng cưới</h2>
+    <p class="a fx up gift-note" style="left:40px;top:88px;width:340px">Sự hiện diện của bạn là món quà quý giá nhất. Nếu muốn gửi lời chúc từ xa, bạn có thể mở phong bì bên dưới.</p>
+    <button class="a fx zoom gift-btn" id="giftOpen" type="button" aria-label="Mở hộp mừng cưới" style="left:66px;top:160px;width:288px;height:230px">
+      <img class="a" src="imageLayout/fwf-20260824203514-hvfda.png" alt="" style="left:0;top:20px;width:288px;height:189px">
+      <img class="a gift-seal" src="imageLayout/thiep-thanh-dat-element_0030_4-20251010171938-qfleq.png" alt="" style="left:119px;top:112px;width:50px;height:59px">
+      <img class="a gift-hand" src="imageLayout/fff-20250420034256-byv87.png" alt="" style="left:160px;top:150px;width:46px;height:46px">
+      <span class="sp" style="left:12px;top:6px">✦</span>
+      <span class="sp" style="left:262px;top:22px;--d:.6s">✦</span>
+      <span class="sp" style="left:250px;top:196px;--d:1.2s">✦</span>
+    </button>
+    <p class="a gift-hint" style="left:0;top:398px;width:420px">Nhấn để mở</p>
+  </section>
+
+  <!-- ============ 12. THANK YOU ============ -->
+  <section class="sec paper" style="height:700px">
+    <img class="a" src="imageLayout/chatgpt-image-aug-25-2026-03_34_25-am-20260824203725-tcwup.png" alt="" style="left:0;top:26px;width:421px;height:491px">
+    <div class="a" style="left:29.7px;top:0;width:366px;height:420px;overflow:hidden">
+      <div class="a fx rise" style="left:0;top:128.7px;width:365.6px;height:271.5px">
+        <img class="a" src="imageLayout/elm_0002_92f911030b0441521a1e1adac1bc4f39-20260823163025-wlkl6.png" alt="" style="left:0;top:0;width:365.6px;height:271.5px">
+        <div class="a ph" style="left:10.3px;top:6.3px;width:345px;height:248px;background-image:url('images/prewedding/DSC_8957.jpg');background-position:center 62%;filter:brightness(63%)"></div>
+        <p class="a ty" style="left:20px;top:132px;width:325px">Thank you!</p>
+      </div>
+    </div>
+    <img class="a fx right" src="imageLayout/elm_0005_chatgpt-image-aug-23-2026-02_34_24-pm-20260823160303-g7qo5.png" alt="" style="left:190px;top:107px;width:290px;height:234px;transform:rotate(-22deg);--d:.5s">
+    <img class="a" src="imageLayout/layer-2-20260824203725-c_gxn.png" alt="" style="left:0;top:252.7px;width:421px;height:265px">
+    <img class="a fx zoom" src="imageLayout/thiep-thanh-dat-element_0030_4-20251010171938-qfleq.png" alt="" style="left:177.3px;top:341px;width:66.7px;height:79.2px;--d:.8s">
+
+    <img class="a fx up" src="imageLayout/z6775552037624_dba7ac0fa616d27483970be6678daa2e-20251029075808--5wfx.png" alt="" style="left:170px;top:515px;width:80px;height:80px">
+    <footer class="a fx up foot" style="left:24px;top:585px;width:372px">
+      Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!
+      <span class="sig">Duy Tín &amp; Thu Hằng</span>
+    </footer>
+  </section>
+</main>
+
+<!-- Lightbox xem ảnh -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Xem ảnh" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Đóng"><img src="imageLayout/close.svg" alt=""></button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Ảnh trước"><img src="imageLayout/rightbutton.svg" alt=""></button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Ảnh sau"><img src="imageLayout/rightbutton.svg" alt=""></button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- Popup cảm ơn sau khi xác nhận -->
+<dialog id="thanksDlg">
+  <div class="dlg thanks-dlg">
+    <div class="a ph" style="left:0;top:0;width:420px;height:272px;background-image:url('images/prewedding/DSC_4415.jpg');background-position:center 18%"></div>
+    <p class="a thanks-text" style="left:31.5px;top:300px;width:357px">Cảm ơn bạn đã dành thời gian phản hồi.<br>Chúng mình vô cùng trân quý sự quan tâm của bạn.</p>
+    <p class="a thanks-big" style="left:40px;top:350px;width:340px">Thank you!</p>
+    <button class="dlg-x" type="button" data-close aria-label="Đóng"><img src="imageLayout/close.svg" alt=""></button>
+  </div>
+</dialog>
+
+<!-- Popup hộp mừng cưới -->
+<dialog id="giftDlg">
+  <div class="dlg gift-dlg">
+    <h2 class="script-title sm">Hộp mừng cưới</h2>
+    <p class="gift-dlg-note">Cảm ơn tấm lòng của bạn dành cho chúng mình ♥</p>
+    <div class="qrs">
+      <div>
+        <h4>Chú rể · Duy Tín</h4>
+        <div class="qr"><img src="images/qr-chu-re.png" alt="QR chú rể - TPBank" loading="lazy"></div>
+        <p>TPBank<br>NGUYEN DUY TIN<br>STK: <span class="stk">05025305901</span></p>
+        <button class="copy" type="button">Copy STK</button>
+      </div>
+      <div>
+        <h4>Cô dâu · Thu Hằng</h4>
+        <div class="qr"><img src="images/qr-co-dau.png" alt="QR cô dâu - Vietcombank" loading="lazy"></div>
+        <p>Vietcombank<br>TRAN THI THU HANG<br>STK: <span class="stk">9985904118</span></p>
+        <button class="copy" type="button">Copy STK</button>
+      </div>
+    </div>
+    <button class="dlg-x" type="button" data-close aria-label="Đóng"><img src="imageLayout/close.svg" alt=""></button>
+  </div>
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>

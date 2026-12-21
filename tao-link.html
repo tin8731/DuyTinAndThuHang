@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo Link Mời Cưới · Duy Tín & Thu Hằng</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=The+Nautigal:wght@400;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+  /* Cùng tông xanh ô liu với thiệp */
+  :root { --bg: #f6f5ef; --card: #eef0e4; --brown: #44621c; --brown-2: #5f7a3c; --line: #44621c33; --tnr: "Times New Roman", Times, serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--brown); font-family: var(--tnr); line-height: 1.6; padding: 36px 16px 60px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-family: "EB Garamond", serif; font-weight: 400; font-size: 2.2rem; line-height: 1.2; text-align: center; }
+  .couple { text-align: center; font-family: "The Nautigal", "EB Garamond", serif; font-weight: 700; font-size: 2.2rem; line-height: 1.2; color: var(--brown-2); }
+  .sub { text-align: center; color: var(--brown-2); font-size: .95rem; margin: 6px 0 28px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px 20px; margin-bottom: 20px; box-shadow: 4px 4px 10px rgba(0,0,0,.05); }
+  label { display: block; font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--brown-2); margin: 18px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input, select, textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--brown); border-radius: 8px; background: transparent; font: inherit; font-size: 1rem; color: var(--brown); outline: none; }
+  input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px #44621c22; }
+  textarea { resize: vertical; }
+  .hint { font-size: .8rem; color: var(--brown-2); margin-top: 4px; }
+  .hint a { color: inherit; }
+  .preview { margin-top: 8px; padding: 12px 14px; border-radius: 8px; background: var(--card); font-size: .9rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .btn { display: inline-flex; align-items: center; padding: 10px 22px; border: 1px solid var(--brown); border-radius: 999px; background: var(--brown); color: #fff; font: inherit; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform .2s; }
+  .btn:hover { transform: scale(1.03); }
+  .btn.ghost { background: none; color: var(--brown); }
+  .btn.sm { padding: 6px 14px; font-size: .7rem; letter-spacing: .06em; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .row { border-top: 1px solid var(--line); padding: 14px 0; }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .row b { font-size: 1.05rem; }
+  .row code { display: block; font-size: .8rem; color: var(--brown-2); word-break: break-all; margin: 4px 0 10px; }
+  .row .actions { margin-top: 0; }
+  #results:empty::before { content: 'Chưa có link nào.'; color: var(--brown-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tạo link mời cưới</h1>
+  <p class="couple">Duy Tín &amp; Thu Hằng</p>
+  <p class="sub">Nhập tên khách mời, mỗi dòng một người, để tạo link thiệp riêng cho từng người.</p>
+
+  <div class="card">
+    <label for="base">Link thiệp gốc</label>
+    <input id="base" inputmode="url">
+    <p class="hint">Mặc định là thiệp đã đưa lên mạng: <a href="https://duytin-thuhang.onrender.com/" target="_blank" rel="noopener">duytin-thuhang.onrender.com</a></p>
+
+    <label for="ben">Khách của</label>
+    <select id="ben">
+      <option value="trai">Nhà trai</option>
+      <option value="gai">Nhà gái</option>
+    </select>
+
+    <label for="gio">Giờ tiệc</label>
+    <input
+    id="gio"
+    type="text"
+    inputmode="numeric"
+    placeholder="17:00"
+    maxlength="5"
+    autocomplete="off"
+>
+    <p class="hint" id="gioHint">Nhập dạng 16:00. Để trống thì thiệp dùng giờ mặc định 17:00.</p>
+
+    <label for="names">Tên khách mời</label>
+    <textarea id="names" rows="6" placeholder="Anh Nam và gia đình&#10;Chị Lan&#10;Bạn Minh và người thương"></textarea>
+
+    <label>Lời mời mẫu</label>
+    <div class="preview" id="preview"></div>
+
+    <div class="actions">
+      <button class="btn" id="gen">Tạo link</button>
+      <button class="btn ghost" id="copyAll">Copy tất cả lời mời</button>
+    </div>
+  </div>
+
+  <div class="card" id="results"></div>
+</div>
+
+<script>
+  /* Thông tin tiệc cưới: giữ giống SIDES trong index.html */
+  const SITE = 'https://duytin-thuhang.onrender.com/';
+  const SIDES = {
+    trai: { couple: 'Duy Tín & Thu Hằng', time: '17:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
+            place: 'Tư gia nhà trai', addr: 'Số 06, ngách 79/45 Cụm 1 Tân Lập, Xã Ô Diên, TP.Hà Nội' },
+    gai:  { couple: 'Thu Hằng & Duy Tín', time: '17:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
+            place: 'Nhà Văn Hóa Cụm 4', note: 'mặt sau trường mầm non Tân Hội A',
+            addr: 'Đường Đỗ Bá Lược, thôn Vĩnh Kỳ, Xã Ô Diên, TP. Hà Nội' },
+  };
+  const WD = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+
+  const $ = id => document.getElementById(id);
+  let stored = '';
+  try { stored = localStorage.getItem('thiep-base') || ''; } catch {}
+  $('base').value = /^https?:\/\//.test(stored) ? stored : SITE;
+
+  /* Giờ tiệc nhập tay: chấp nhận 16:00, 16h, 16h30, 16.30 -> "16:00"; sai định dạng -> null; để trống -> '' */
+  function normTime(s) {
+    s = String(s || '').trim();
+    if (!s) return '';
+    const m = s.match(/^(\d{1,2})\s*(?:[:hH.]\s*(\d{2})?)?$/);
+    if (!m || +m[1] > 23 || +(m[2] || 0) > 59) return null;
+    return `${String(+m[1]).padStart(2, '0')}:${m[2] || '00'}`;
+  }
+  const customTime = () => normTime($('gio').value) || '';
+
+  const makeLink = name => {
+    const u = new URL($('base').value.trim() || SITE);
+    u.searchParams.set('name', name);
+    u.searchParams.set('ben', $('ben').value);
+    if (customTime()) u.searchParams.set('gio', customTime());
+    else u.searchParams.delete('gio');
+    return u.href;
+  };
+
+  document.getElementById('gio').addEventListener('input', function () {
+    let value = this.value.replace(/\D/g, '').slice(0, 4);
+
+    if (value.length > 2) {
+        value = value.slice(0, 2) + ':' + value.slice(2);
+    }
+
+    this.value = value;
+});
+  function checkTime() {
+    const bad = normTime($('gio').value) === null;
+    $('gio').style.borderColor = bad ? '#c0392b' : '';
+    $('gioHint').textContent = bad
+      ? 'Giờ chưa đúng định dạng, hãy nhập dạng 16:00.'
+      : `Nhập dạng 16:00. Để trống thì thiệp dùng giờ mặc định ${SIDES[$('ben').value].time}.`;
+    return !bad;
+  }
+
+  function invite(name, url) {
+    const s = { ...SIDES[$('ben').value] };
+    if (customTime()) s.time = customTime();
+    const d = new Date(s.date + 'T00:00:00');
+    const day = `${WD[d.getDay()]}, ngày ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    return `Trân trọng kính mời ${name} tới dự tiệc cưới của ${s.couple}.\n`
+      + `Vào lúc ${s.time}, ${day} (tức ngày ${s.lunar}).\n`
+      + `Tại: ${s.place}${s.note ? ` (${s.note})` : ''}, ${s.addr}.\n`
+      + `Thiệp mời: ${url}`;
+  }
+
+  function showPreview() {
+    const first = $('names').value.split('\n').map(s => s.trim()).find(Boolean) || 'Quý khách';
+    let url = '…';
+    try { url = makeLink(first); } catch {}
+    $('preview').textContent = invite(first, url);
+  }
+  ['base', 'ben', 'gio', 'names'].forEach(id => $(id).addEventListener('input', () => { checkTime(); showPreview(); }));
+  checkTime();
+  showPreview();
+
+  let links = [];
+  function copy(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.textContent;
+      btn.textContent = 'Đã copy ✓';
+      setTimeout(() => btn.textContent = old, 1500);
+    });
+  }
+
+  $('gen').addEventListener('click', () => {
+    if (!checkTime()) { $('gio').focus(); return; }
+    try { localStorage.setItem('thiep-base', $('base').value.trim()); } catch {}
+    const names = $('names').value.split('\n').map(s => s.trim()).filter(Boolean);
+    try {
+      links = names.map(name => ({ name, url: makeLink(name) }));
+    } catch {
+      alert('Link thiệp gốc không hợp lệ.');
+      return;
+    }
+    const box = $('results');
+    box.innerHTML = '';
+    links.forEach(l => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = '<b></b><code></code><div class="actions">' +
+        '<button class="btn sm" data-a="link">Copy link</button>' +
+        '<button class="btn sm ghost" data-a="msg">Copy lời mời</button>' +
+        '<a class="btn sm ghost" target="_blank" rel="noopener">Xem thử</a></div>';
+      row.querySelector('b').textContent = l.name;
+      row.querySelector('code').textContent = l.url;
+      row.querySelector('a').href = l.url;
+      row.querySelector('[data-a=link]').onclick = e => copy(l.url, e.target);
+      row.querySelector('[data-a=msg]').onclick = e => copy(invite(l.name, l.url), e.target);
+      box.appendChild(row);
+    });
+  });
+
+  $('copyAll').addEventListener('click', e => {
+    if (links.length) copy(links.map(l => invite(l.name, l.url)).join('\n\n'), e.target);
+  });
+</script>
+</body>
+</html>
