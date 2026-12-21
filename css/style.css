@@ -67,6 +67,7 @@ img.fill { position: absolute; inset: 0; }
 .hc-std { font-size: 10px; line-height: 1.2; text-transform: uppercase; letter-spacing: .12em; text-align: center; }
 .hc-date { display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--orn); font-size: 21px; line-height: 1.2; }
 .hc-date i { width: 1px; height: 16px; background: var(--olive); }
+.hc-date small { margin: 0 2px; font-family: var(--script); font-size: 18px; color: var(--brown); }
 .hc-names { display: flex; flex-direction: column; align-items: center; font-family: var(--script); font-size: 27px; line-height: 1.25; }
 .hc-names small { font-size: 20px; line-height: 1; color: var(--brown); }
 .strip { position: absolute; left: 10px; top: 0; width: 87px; height: 248px; padding: 5px 4px 0; display: flex; flex-direction: column; gap: 4px; background: #fff; transform: rotate(-11deg); filter: drop-shadow(1px 10px 3px rgba(1, 1, 1, .4)); transition: transform .4s; }
@@ -114,10 +115,21 @@ img.fill { position: absolute; inset: 0; }
 .oi-dir span { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid currentColor; }
 .oi-dir.in { animation: pulse 1.8s ease-in-out 1.2s infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-.ceremony { font-size: 12.5px; line-height: 1.55; text-align: center; }
-.ceremony b { font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
-.map-wrap { overflow: hidden; border: 4px solid #fff; border-radius: 16px; background: #eef0e8; box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
-.map-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
+.oi-title { font-family: var(--script); font-weight: 400; font-size: 50px; line-height: 1.3; }
+.announce { font-size: 13px; line-height: 1.5; text-transform: uppercase; letter-spacing: .03em; text-align: center; }
+.oi-at { margin-top: 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.oi-title + .oi-at { margin-top: 6px; }
+.oi-time { font-family: var(--caps); font-weight: 600; font-size: 30px; line-height: 1.2; }
+.oi-year { margin-top: 4px; font-family: var(--caps); font-weight: 600; font-size: 22px; line-height: 1.2; }
+.oi-date .side span { white-space: nowrap; }
+.twin { display: flex; gap: 36px; margin-top: 16px; }
+.twin div { display: flex; flex-direction: column; align-items: center; }
+.twin span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.twin b { font-family: var(--caps); font-weight: 600; font-size: 22px; line-height: 1.2; }
+.venue { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.venue .oi-at { margin-top: 0; font-weight: 600; }
+.venue-place { margin-top: 6px; font-family: var(--caps); font-weight: 700; font-size: 22px; line-height: 1.2; text-transform: uppercase; }
+.venue .oi-addr { max-width: 300px; }
 .welcome { font-family: var(--script); font-size: 32px; line-height: 1.6; text-align: center; }
 
 /* ---------- 5. Lịch trình + dress code ---------- */

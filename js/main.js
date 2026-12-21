@@ -8,18 +8,18 @@
 const SIDES = {
   trai: {
     parents: { label: 'Nhà Trai', names: ['Bà Công Thị Tuyết'], addr: 'Số 06 ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội' },
-    ceremony: { title: 'Lễ Thành Hôn', place: 'tư gia nhà trai', time: '10:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ' },
+    ceremony: { title: 'Lễ Thành Hôn', place: 'Tư gia nhà trai', time: '10:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ' },
     party: {
-      time: '17:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
+      time: '17:00', welcome: '16:30', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
       place: 'Tư gia nhà trai', addr: 'Số 06, ngách 79/45, Cụm 1 Tân Lập, Xã Ô Diên, TP. Hà Nội',
       map: '21.095637,105.723772',
     },
   },
   gai: {
     parents: { label: 'Nhà Gái', names: ['Ông Trần Xuân Đại', 'Bà Ngô Thị Lan'], addr: 'Số 80, đường Phan Xích Tân Hội, Xã Ô Diên, TP. Hà Nội' },
-    ceremony: { title: 'Lễ Vu Quy', place: 'tư gia nhà gái', time: '09:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ' },
+    ceremony: { title: 'Lễ Vu Quy', place: 'Tư gia nhà gái', time: '09:00', date: '2026-12-28', lunar: '20 tháng 11 năm Bính Ngọ' },
     party: {
-      time: '17:00', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
+      time: '17:00', welcome: '16:30', date: '2026-12-27', lunar: '19 tháng 11 năm Bính Ngọ',
       place: 'Nhà Văn Hóa Cụm 4', note: '(Mặt sau trường mầm non Tân Hội A)',
       addr: 'Đường Đỗ Bá Lược, thôn Vĩnh Kỳ, Xã Ô Diên, TP. Hà Nội',
       map: '21.094176,105.698964', // toạ độ 'vĩ độ,kinh độ'; để trống thì bản đồ tìm theo địa chỉ
@@ -52,7 +52,7 @@ const params = new URLSearchParams(location.search);
 const guest = (params.get('name') || '').trim().slice(0, 80);
 const ben = params.get('ben') === 'gai' ? 'gai' : 'trai';
 
-/* Giờ tiệc riêng: ?gio=16:00 — giờ trong lịch trình dời theo cùng khoảng chênh lệch */
+/* Giờ tiệc riêng: ?gio=16:00 — giờ đón khách và lịch trình dời theo cùng khoảng chênh lệch */
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const fromMin = n => { n = ((n % 1440) + 1440) % 1440; return `${pad(Math.floor(n / 60))}:${pad(n % 60)}`; };
 const gm = (params.get('gio') || '').trim().match(/^(\d{1,2})\s*(?:[:hH.]\s*(\d{2})?)?$/);
@@ -61,6 +61,7 @@ if (gm && +gm[1] <= 23 && +(gm[2] || 0) <= 59) {
   const gio = `${pad(+gm[1])}:${gm[2] || '00'}`;
   const off = toMin(gio) - toMin(pa.time);
   pa.time = gio;
+  if (pa.welcome) pa.welcome = fromMin(toMin(pa.welcome) + off);
   document.querySelectorAll('.tl .tm').forEach(el => { el.textContent = fromMin(toMin(el.textContent) + off); });
 }
 if (guest) {
@@ -75,21 +76,30 @@ if (guest) {
 $('f-side').value = ben;
 
 /* ---------- Hiển thị thông tin theo nhà trai / nhà gái ---------- */
-// Link nhúng bản đồ có ghim tại toạ độ (cùng định dạng "Chia sẻ → Nhúng bản đồ" của Google Maps)
-function pinEmbed(lat, lng) {
-  const dms = (v, p, n) => {
-    const a = Math.abs(v), d = Math.floor(a), m = (a - d) * 60, mi = Math.floor(m);
-    return `${d}°${pad(mi)}'${((m - mi) * 60).toFixed(1)}"${v >= 0 ? p : n}`;
-  };
-  const label = btoa(unescape(encodeURIComponent(`${dms(lat, 'N', 'S')} ${dms(lng, 'E', 'W')}`))).replace(/=+$/, '');
-  return 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1200'
-    + `!2d${lng}!3d${lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2z${label}`
-    + '!5e0!3m2!1svi!2s!4v1764000000000!5m2!1svi!2s';
+// 'vĩ độ,kinh độ' → [lat, lng], sai/để trống → null
+function parsePin(s) {
+  const [lat, lng] = (s || '').split(',').map(Number);
+  return s && isFinite(lat) && isFinite(lng) ? [lat, lng] : null;
 }
+const dirURL = (map, address) => {
+  const pin = parsePin(map);
+  return `https://www.google.com/maps/dir/?api=1&destination=${pin ? pin.join(',') : encodeURIComponent(address)}`;
+};
 const parentHTML = p => `<h4>${esc(p.label)}</h4>${p.names.map(n => `<p>${esc(n)}</p>`).join('')}<small>${esc(p.addr)}</small>`;
 const dateOf = s => new Date(s + 'T00:00:00');
 
 let target = 0;
+// Điền giờ + "Thứ | ngày | Tháng" + năm + âm lịch (giống thiệp cũ)
+function fillDate(prefix, ev) {
+  const d = dateOf(ev.date);
+  $(prefix + '-time').textContent = ev.time;
+  $(prefix + '-wd').textContent = WD[d.getDay()];
+  $(prefix + '-day').textContent = pad(d.getDate());
+  $(prefix + '-mon').textContent = 'Tháng ' + pad(d.getMonth() + 1);
+  $(prefix + '-year').textContent = d.getFullYear();
+  $(prefix + '-lunar').textContent = `( Tức ngày ${ev.lunar} )`;
+}
+
 function showSide(s) {
   const other = s === 'gai' ? 'trai' : 'gai';
   const { ceremony: ce, party: pa } = SIDES[s];
@@ -100,36 +110,36 @@ function showSide(s) {
   const [n1, n2] = s === 'gai' ? [BRIDE, GROOM] : [GROOM, BRIDE];
   $('oiNames').innerHTML = `<span>${n1}</span><small>&amp;</small><span>${n2}</span>`;
 
+  // Lễ Thành Hôn / Lễ Vu Quy tại tư gia
+  $('ceTitle').textContent = ce.title;
+  $('cePlace').textContent = ce.place;
+  fillDate('ce', ce);
+
   // Tiệc cưới
-  const d = dateOf(pa.date);
-  $('paWhen').textContent = `${pa.time}, ${WD[d.getDay()]}`;
-  $('paDay').textContent = pad(d.getDate());
-  $('paMon').textContent = `Tháng ${pad(d.getMonth() + 1)}`;
-  $('paYear').textContent = `Năm ${d.getFullYear()}`;
-  $('paLunar').textContent = `( Tức ngày ${pa.lunar} )`;
-  $('paPlace').textContent = `Tại ${pa.place}`;
+  fillDate('pa', pa);
+  $('twin').innerHTML = (pa.welcome ? `<div><span>Đón khách</span><b>${pa.welcome}</b></div>` : '')
+    + `<div><span>Khai tiệc</span><b>${pa.time}</b></div>`;
+  $('paPlace').textContent = pa.place;
   $('paNote').textContent = pa.note || '';
   $('paNote').hidden = !pa.note;
   $('paAddr').textContent = pa.addr;
-  $('hcDay').textContent = pad(d.getDate());
-  $('hcMon').textContent = pad(d.getMonth() + 1);
-  $('hcYear').textContent = d.getFullYear();
-  $('cvDate').textContent = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
-
-  // Lễ cưới tại tư gia
-  const cd = dateOf(ce.date);
-  $('ceremony').innerHTML = `<b>${esc(ce.title)}</b> được cử hành tại ${esc(ce.place)}<br>`
-    + `vào lúc ${ce.time}, ${WD[cd.getDay()]} ngày ${pad(cd.getDate())}/${pad(cd.getMonth() + 1)}/${cd.getFullYear()}<br>`
-    + `<i>( Tức ngày ${esc(ce.lunar)} )</i>`;
-
-  // Bản đồ + chỉ đường: ưu tiên toạ độ để ghim đúng chỗ, không có thì tìm theo địa chỉ
+  // Chỉ đường: ưu tiên toạ độ để ghim đúng chỗ, không có thì tìm theo địa chỉ
   const q = encodeURIComponent(`${pa.place}, ${pa.addr}`);
-  const [lat, lng] = (pa.map || '').split(',').map(Number);
-  const hasPin = !!pa.map && isFinite(lat) && isFinite(lng);
-  $('map').src = hasPin ? pinEmbed(lat, lng) : `https://maps.google.com/maps?q=${q}&output=embed`;
-  $('dirLink').href = `https://www.google.com/maps/dir/?api=1&destination=${hasPin ? lat + ',' + lng : q}`;
+  $('dirLink').href = dirURL(pa.map, `${pa.place}, ${pa.addr}`);
 
-  // Đếm ngược + thêm vào lịch
+  // Hai ngày cưới (27 & 28): ghi chung ở màn hình mở thiệp và thiệp trong phong bì
+  const days = [dateOf(ce.date), dateOf(pa.date)].sort((x, y) => x - y);
+  const [d1, d2] = days;
+  const sameMonth = d1.getMonth() === d2.getMonth() && d1.getFullYear() === d2.getFullYear();
+  const dayText = +d1 === +d2 ? pad(d1.getDate()) : `${pad(d1.getDate())} & ${pad(d2.getDate())}`;
+  $('hcDay').innerHTML = dayText.replace(' & ', '<small>&amp;</small>');
+  $('hcMon').textContent = pad(d2.getMonth() + 1);
+  $('hcYear').textContent = d2.getFullYear();
+  $('cvDate').textContent = sameMonth
+    ? `${dayText}.${pad(d2.getMonth() + 1)}.${d2.getFullYear()}`
+    : days.map(x => `${pad(x.getDate())}.${pad(x.getMonth() + 1)}`).join(' & ') + `.${d2.getFullYear()}`;
+
+  // Đếm ngược + thêm vào lịch: tính tới giờ khai tiệc
   target = new Date(`${pa.date}T${pa.time}:00+07:00`);
   const iso = x => x.toISOString().replace(/[-:]|\.\d{3}/g, '');
   $('addCal').href = 'https://www.google.com/calendar/render?action=TEMPLATE'
@@ -137,15 +147,26 @@ function showSide(s) {
     + `&dates=${iso(target)}/${iso(new Date(+target + 3 * 36e5))}`
     + `&location=${q}&ctz=Asia/Ho_Chi_Minh`;
 
-  // Một tuần quanh ngày tiệc, ngày tiệc nằm giữa (có trái tim)
-  $('calTitle').textContent = `Tháng ${d.getMonth() + 1}`;
-  let dows = '', days = '';
-  for (let i = -3; i <= 3; i++) {
-    const x = new Date(d); x.setDate(d.getDate() + i);
+  // Một tuần quanh ngày cưới: trái tim đánh dấu cả ngày tiệc và ngày lễ
+  $('calTitle').textContent = `Tháng ${d1.getMonth() + 1}`;
+  const marked = days.map(x => +x);
+  let dows = '', cells = '';
+  const week = $('week');
+  week.parentElement.querySelectorAll('.heart-pin').forEach(p => p.remove());
+  for (let i = 0; i < 7; i++) {
+    const x = new Date(d1); x.setDate(d1.getDate() + i - 3);
+    const on = marked.includes(+x);
     dows += `<span class="dow">${WD_SHORT[x.getDay()]}</span>`;
-    days += `<span class="d${i ? '' : ' on'}">${x.getDate()}</span>`;
+    cells += `<span class="d${on ? ' on' : ''}">${x.getDate()}</span>`;
+    if (on) {
+      const pin = document.createElement('div');
+      pin.className = 'a fx down heart-pin';
+      pin.style.cssText = `left:${(25.5 + i * 52.5 + 9.55).toFixed(1)}px;top:162px;width:33.4px;height:66px;--d:${0.5 + 0.2 * marked.indexOf(+x)}s`;
+      pin.innerHTML = '<img src="imageLayout/elm_0014_vector-smart-object-20260530061425-ztg3x.png" alt="">';
+      week.after(pin);
+    }
   }
-  $('week').innerHTML = dows + days;
+  week.innerHTML = dows + cells;
   tick();
 }
 
