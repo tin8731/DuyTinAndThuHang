@@ -41,9 +41,10 @@ const BRIDE_FULL = 'Trần Thị Thu Hằng';
 
 /* Ảnh album (images/prewedding/<tên>.jpg, ảnh nhỏ ở images/prewedding/thumb/) */
 const PHOTOS = [
-  'DSC_8756', 'DSC_9500', 'DSC_9173', 'DSC_4415', 'DSC_5382', 'DSC_8957', 'DSC_9005', 'DSC_9224', 'DSC_9574',
-  'DSC_8654', 'DSC_9417', 'DSC_4243', 'DSC_4763', 'DSC_5115', 'DSC_5084', 'DSC_5469', 'DSC_5663', 'DSC_6136',
-  'DSC_6323', 'DSC_6367', 'DSC_6406', 'DSC_6463', 'DSC_6892', 'DSC_6917', 'DSC_6934', 'DSC_7474',
+  'DSC_4415', 'DSC_8957', 'DSC_9005', 'DSC_9224', 'DSC_9574', 'DSC_8654', 'DSC_9417', 'DSC_4243', 'DSC_4763',
+  'DSC_5115', 'DSC_5084', 'DSC_5469', 'DSC_5663', 'DSC_6136', 'DSC_6367', 'DSC_6406', 'DSC_6463', 'DSC_6892',
+  'DSC_6917', 'DSC_6934', 'DSC_7474', 'DSC_4317', 'DSC_4463', 'DSC_5190', 'DSC_5506', 'DSC_6543', 'DSC_6848',
+  'DSC_7264',
 ];
 
 /* Lời chúc + xác nhận tham dự lưu vào Google Sheet (xem google-apps-script.gs) */
