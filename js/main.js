@@ -35,6 +35,9 @@ const SIDES = {
 const GROOM = 'Duy Tín';
 const BRIDE = 'Thu Hằng';
 const COUPLE = `${GROOM} & ${BRIDE}`;
+// Họ tên đầy đủ, hiển thị trong khung Lễ Thành Hôn
+const GROOM_FULL = 'Nguyễn Duy Tín';
+const BRIDE_FULL = 'Trần Thị Thu Hằng';
 
 /* Ảnh album (images/prewedding/<tên>.jpg, ảnh nhỏ ở images/prewedding/thumb/) */
 const PHOTOS = [
@@ -116,13 +119,12 @@ function showSide(s) {
   // Thiệp nhà gái: ghi bố mẹ cô dâu và tên cô dâu trước
   $('parL').innerHTML = parentHTML(SIDES[s].parents);
   $('parR').innerHTML = parentHTML(SIDES[other].parents);
-  const [n1, n2] = s === 'gai' ? [BRIDE, GROOM] : [GROOM, BRIDE];
+  const [n1, n2] = s === 'gai' ? [BRIDE_FULL, GROOM_FULL] : [GROOM_FULL, BRIDE_FULL];
   $('oiNames').innerHTML = `<span>${n1}</span><small>&amp;</small><span>${n2}</span>`;
 
   // Lễ Thành Hôn tại tư gia nhà trai
   $('ceTitle').textContent = ce.title;
   $('cePlace').textContent = ce.place;
-  $('ceAddr').textContent = ce.addr;
   $('ceDir').href = dirURL(ce.map, ce.addr);
   fillDate('ce', ce);
 

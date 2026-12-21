@@ -99,12 +99,11 @@ img.fill { position: absolute; inset: 0; }
 .invite b { display: block; margin: 0 0 2px; font-family: var(--script); font-weight: 400; font-size: 32px; line-height: 1.35; text-transform: none; letter-spacing: 0; color: var(--brown); }
 
 .oval-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.oi-names { display: flex; flex-direction: column; align-items: center; font-family: var(--script); font-size: 36px; line-height: 1.25; }
+.oi-names { display: flex; flex-direction: column; align-items: center; font-family: var(--script); font-size: 32px; line-height: 1.25; }
 .oi-names small { font-size: 24px; line-height: 1; color: var(--brown); }
 .oi-when { margin-top: 18px; font-size: 12px; line-height: 1.4; text-transform: uppercase; }
 .oi-when b { font-weight: 400; }
 .ce-place { margin-top: 4px; font-family: var(--caps); font-weight: 700; font-size: 19px; line-height: 1.2; text-transform: uppercase; }
-.ce-place + .oi-addr { margin-top: 2px; font-size: 11.5px; }
 .oi-date { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .oi-date b { width: 70px; font-family: var(--caps); font-weight: 600; font-size: 42px; line-height: 1.1; }
 .oi-date .side { width: 84px; padding: 5px 0; border-top: 1px solid var(--olive); border-bottom: 1px solid var(--olive); font-size: 12.5px; text-transform: uppercase; }
